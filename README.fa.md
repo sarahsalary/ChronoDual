@@ -1,4 +1,4 @@
-# ChronoDual v0.2.2 Lightweight | تقویم سبک ویندوز
+# ChronoDual
 
 [English](README.md) · [نصب](INSTALL.fa.md) · [ساخت](BUILD.fa.md) · [تغییرات](CHANGELOG.md)
 

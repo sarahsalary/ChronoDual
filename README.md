@@ -1,4 +1,4 @@
-# ChronoDual v0.2.2 Lightweight
+# ChronoDual
 
 [فارسی](README.fa.md) · [Install](INSTALL.md) · [Build](BUILD.md) · [Changes](CHANGELOG.md)
 
