@@ -1,0 +1,2 @@
+c98c558f414d0c87c6cc46a2abe32c31dbb7718cbbb84ab7cc66bf68d81410ae  BUILD-INFO-lightweight.txt
+c853e8d1aad0379a728b4d40836b3905729d1729de43018c1f96ca17fd5952dd  ChronoDual-0.2.2-Lightweight-Portable.zip

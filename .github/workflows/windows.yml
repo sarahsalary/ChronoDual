@@ -1,0 +1,140 @@
+name: Windows build and package
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_modern:
+        description: 'Also build .NET 10 self-contained and Lite packages (large)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: SDK information
+        run: dotnet --info
+      - name: Parse PowerShell scripts with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($script in Get-ChildItem scripts -Filter '*.ps1' -File) {
+            $tokens = $null; $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($script.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count -gt 0) { $errors | Out-String | Write-Host; throw "Parse failed: $($script.Name)" }
+          }
+      - name: Test both engines on Windows x64
+        shell: cmd
+        run: test.cmd
+      - name: Compile WPF on both targets
+        shell: pwsh
+        run: |
+          dotnet build src/ChronoDual.App/ChronoDual.App.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'WPF compile failed' }
+      - name: Validate lightweight Portable and dependency notices
+        shell: powershell
+        run: ./scripts/Package.ps1 -SkipTests -SkipInstaller
+      - name: Check archive and report payload size
+        shell: pwsh
+        run: |
+          Get-Content dist/lightweight/BUILD-INFO-lightweight.txt
+          Get-Content dist/lightweight/SHA256SUMS-lightweight.txt
+          $version = [string]([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          $expected = @('BUILD-INFO-lightweight.txt', "ChronoDual-$version-Lightweight-Portable.zip")
+          $seen = @()
+          foreach ($line in Get-Content dist/lightweight/SHA256SUMS-lightweight.txt) {
+            $hash, $name = $line -split '  ', 2
+            if ($hash -notmatch '^[a-f0-9]{64}$' -or $name -notin $expected -or $name -in $seen) { throw 'Unexpected checksum entry' }
+            if ((Get-FileHash -LiteralPath (Join-Path 'dist/lightweight' $name) -Algorithm SHA256).Hash -ne $hash) { throw "Checksum mismatch: $name" }
+            $seen += $name
+          }
+          if ($seen.Count -ne $expected.Count) { throw "Incomplete checksum manifest" }
+          $zip = Get-ChildItem dist/lightweight/*.zip | Select-Object -First 1
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath (Join-Path $env:RUNNER_TEMP 'chronodual-portable') -Force
+          foreach ($file in @('ChronoDual.exe','ChronoDual.exe.config','System.Text.Json.dll','LICENSE','licenses')) {
+            if (!(Test-Path (Join-Path $env:RUNNER_TEMP "chronodual-portable/$file"))) { throw "Missing $file" }
+          }
+      - name: Retain verified Portable even if Setup job fails
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChronoDual-Lightweight-Portable-only
+          path: dist/lightweight/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+  lightweight:
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Locate or install Inno Setup
+        shell: pwsh
+        run: |
+          $bases = @(${env:ProgramFiles(x86)}, $env:ProgramFiles)
+          $paths = foreach ($base in $bases) { if ($base) { Join-Path $base 'Inno Setup 6\ISCC.exe'; Join-Path $base 'Inno Setup 7\ISCC.exe' } }
+          if (-not ($paths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+      - name: Package net48 AnyCPU and measure exact size
+        shell: powershell
+        run: ./scripts/Package.ps1 -SkipTests
+      - name: Upload lightweight workflow artifact only
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChronoDual-Lightweight
+          path: dist/lightweight/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+  modern:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_modern == true
+    needs: verify
+    runs-on: windows-2022
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, win-arm64]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Locate or install Inno Setup
+        shell: pwsh
+        run: |
+          $bases = @(${env:ProgramFiles(x86)}, $env:ProgramFiles)
+          $paths = foreach ($base in $bases) { if ($base) { Join-Path $base 'Inno Setup 6\ISCC.exe'; Join-Path $base 'Inno Setup 7\ISCC.exe' } }
+          if (-not ($paths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+      - name: Build modern packages
+        shell: powershell
+        run: ./scripts/Package.Modern.ps1 -Rid '${{ matrix.rid }}' -SkipTests
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ChronoDual-Modern-${{ matrix.rid }}
+          path: dist/${{ matrix.rid }}/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

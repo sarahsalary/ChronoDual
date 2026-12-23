@@ -1,0 +1,2 @@
+# Contributing
+Use stable .NET 10 SDK on Windows and test both net48 and net10 with test.cmd. Preserve date fixtures, JSON schema, bilingual labels and offline/current-user behavior. Do not rebaseline failed dates without investigation. Re-run both WPF builds and acceptance checklist. Use synthetic data, keep credentials and generated artifacts out of commits, update changelog/version/docs and licenses. Contributions under MIT. No automatic releases.

@@ -1,0 +1,7 @@
+version=0.2.2
+target=net48 AnyCPU (x64/ARM64)
+sdk=10.0.405
+utc=2026-12-23T17:40:06.9436177Z
+payloadBytes=1818154
+installerBuilt=False
+ChronoDual-0.2.2-Lightweight-Portable.zip = 665221 bytes (0.634 MiB)

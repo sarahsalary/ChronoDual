@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net48;net10.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+    <StartupObject>ChronoDual.EntryPoint</StartupObject>
+    <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
+    <AssemblyName>ChronoDual</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AppConfig>app.framework.config</AppConfig>
+    <PlatformTarget>AnyCPU</PlatformTarget><Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <ApplicationManifest>app.modern.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../ChronoDual.Core/ChronoDual.Core.csproj"/>
+    <Resource Include="Assets/icon.png"/>
+  </ItemGroup>
+</Project>
