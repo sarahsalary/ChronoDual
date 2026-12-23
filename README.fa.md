@@ -1,5 +1,17 @@
 # ChronoDual
 
+<!-- DOWNLOAD-START -->
+
+[![Installer](https://img.shields.io/badge/Download-Installer-blue)](https://github.com/sarahsalary/ChronoDual/releases/download/v0.2.2/ChronoDual-Setup.exe)
+[![Portable](https://img.shields.io/badge/Download-Portable-green)](https://github.com/sarahsalary/ChronoDual/releases/download/v0.2.2/ChronoDual-Portable.zip)
+[![Release](https://img.shields.io/badge/Release-v0.2.2-orange)](https://github.com/sarahsalary/ChronoDual/releases/tag/v0.2.2)
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+
+Windows 11 | Offline | Open Source
+
+<!-- DOWNLOAD-END -->
+
+
 [English](README.md) · [نصب](INSTALL.fa.md) · [ساخت](BUILD.fa.md) · [تغییرات](CHANGELOG.md)
 
 ChronoDual تقویم مستقل فارسی و میلادی ویندوز ۱۱ با C# و WPF است. نویسنده: Sarah Salary. این سورس آماده بارگذاری، کد مشترک با دو هدف .NET Framework 4.8 (نسخه سبک پیشنهادی) و .NET 10 (نسخه مدرن اختیاری) دارد. بسته Portable واقعی روی x64 کاربر اجرا شده، اما فایل اجرایی داخل این ZIP سورس نیست.

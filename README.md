@@ -1,5 +1,17 @@
 # ChronoDual
 
+<!-- DOWNLOAD-START -->
+
+[![Installer](https://img.shields.io/badge/Download-Installer-blue)](https://github.com/sarahsalary/ChronoDual/releases/download/v0.2.2/ChronoDual-Setup.exe)
+[![Portable](https://img.shields.io/badge/Download-Portable-green)](https://github.com/sarahsalary/ChronoDual/releases/download/v0.2.2/ChronoDual-Portable.zip)
+[![Release](https://img.shields.io/badge/Release-v0.2.2-orange)](https://github.com/sarahsalary/ChronoDual/releases/tag/v0.2.2)
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+
+Windows 11 | Offline | Open Source
+
+<!-- DOWNLOAD-END -->
+
+
 [فارسی](README.fa.md) · [Install](INSTALL.md) · [Build](BUILD.md) · [Changes](CHANGELOG.md)
 
 A local-first Persian/Gregorian calendar for Windows 11 by Sarah Salary. This **GitHub-ready source snapshot** keeps a single C# WPF app and core targeting both .NET Framework 4.8 (recommended lightweight edition) and .NET 10 (modern option). The original user-built Lightweight Portable passed x64 startup verification; no executable is included in this source ZIP.
