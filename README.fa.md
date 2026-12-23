@@ -32,3 +32,14 @@ SDK نصب‌شده 10.0.405 کافی است. فایل NuGet.Config منبع ر�
 نسخه ۰٫۲٫۱ در ویندوز ۱۱ x64 کاربر، در هر دو هدف ۵٬۶۲۸ تاریخ مرجع و ۷۳٬۴۱۴ تاریخ PASS شد. ساخت WPF net48 بدون خطا/هشدار گزارش شد و پوشه خروجی ۱٫۳۷ MiB بود. Working Set سرد/باز/گرم/پس از ۲۰ چرخه به‌ترتیب ۴۵٫۸۳/۹۵٫۶۷/۹۶٫۰۸/۱۰۹٫۸۸ MiB و Private Bytes برابر ۳۶٫۰۵/۶۶٫۹۸/۶۷٫۲۵/۷۷٫۲۶ بود. در ۰٫۲٫۲، یک پنجره برای بازکردن مجدد سریع تا ۱۲۰ ثانیه به‌علاوه حداکثر یک بازه تایمر پس‌زمینه در حافظه نگه داشته می‌شود، سپس Close می‌شود. در اجرای پس‌زمینه قبل از اولین استفاده، پنجره ساخته نمی‌شود. هدف جلوگیری از تخصیص مکرر پنجره و کاهش روند افزایش منابع است؛ نه ادعای حل قطعی نشت حافظه. پس از ساخت measure.cmd و در صورت نیاز measure.cmd -NoReuse برای مقایسه بستن فوری روی همین نسخه اجرا شود. [گزارش آزمون](docs/TEST-REPORT.fa.md).
 
 [یادداشت انتشار](RELEASE-NOTES.fa.md) · [انتشار دستی GitHub](GITHUB-RELEASE.fa.md) · [گزارش آزمون](docs/TEST-REPORT.fa.md)
+
+<!-- SCOOP-START -->
+## نصب از طریق Scoop
+
+نصب و حذف بسته نسخه 0.2.2 در محیط Windows متعلق به GitHub Actions با موفقیت آزمایش شده است.
+
+    scoop bucket add sarahsalary https://github.com/sarahsalary/scoop-bucket
+    scoop install sarahsalary/chronodual
+
+[Scoop Bucket](https://github.com/sarahsalary/scoop-bucket) | [CI Tests](https://github.com/sarahsalary/scoop-bucket/actions)
+<!-- SCOOP-END -->

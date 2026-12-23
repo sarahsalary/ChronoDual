@@ -34,3 +34,14 @@ The user's real Windows 11 x64 v0.2.1 results: both targets passed 5,628 referen
 MIT [LICENSE](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 [Release notes](RELEASE-NOTES.md) · [Manual GitHub release](GITHUB-RELEASE.md) · [Evidence](docs/TEST-REPORT.md)
+
+<!-- SCOOP-START -->
+## Install via Scoop
+
+Package installation and removal for v0.2.2 passed automated testing on a GitHub-hosted Windows runner.
+
+    scoop bucket add sarahsalary https://github.com/sarahsalary/scoop-bucket
+    scoop install sarahsalary/chronodual
+
+[Scoop Bucket](https://github.com/sarahsalary/scoop-bucket) | [CI Tests](https://github.com/sarahsalary/scoop-bucket/actions)
+<!-- SCOOP-END -->
